@@ -22,7 +22,7 @@ $RewriteQueryString = $mysqli->real_escape_string($RewriteQueryString);
 // --------------------------- Database ---------------------------------------
 $Query = "
 select * from Album
-where Name COLLATE UTF8_GENERAL_CI like '".$RewriteQueryString."' 
+where Name COLLATE utf8mb3_general_ci like '".$RewriteQueryString."' 
 LIMIT 1 
 ";
 $general_Q = $mysqli->query($Query);
