@@ -30,7 +30,14 @@ $mysqli->close();
 
 <?php include("favicon.php"); ?>
 
-<LINK HREF="css.css" REL="stylesheet" TYPE="text/css"></HEAD>
+<LINK HREF="css.css" REL="stylesheet" TYPE="text/css">
+<STYLE>
+DIV#Layer1 > TABLE { table-layout: fixed; width: 100%; max-width: 860px; }
+DIV#Layer1 > TABLE TD { width: 33.33%; max-width: 280px; overflow: hidden; }
+.albumLink { display: block; width: 100%; max-width: 100%; margin: 0; padding: 0; line-height: 1.0; overflow: hidden; }
+.albumName { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; line-height: 1.05; margin: 0; padding: 6px 0 1px 0; }
+.albumYear { display: block; margin: 0; padding: 0 0 1px 0; line-height: 1.0; font-size: 10px; }
+</STYLE></HEAD>
 
 <BODY >
 
@@ -108,15 +115,15 @@ if($key == 2) break;
 $URLAlbum = str_replace(' ', '-', trim($row["Name"]));
 
 echo 
-"<span CLASS='styleTiny'><br><A 
+"<span CLASS='styleTiny'><A CLASS='albumLink' 
 HREF='/".$URLAlbum. "'>"
-. strtoupper(trim(substr($row["Name"],0,18))) .
+. "<SPAN CLASS='albumName'>" . htmlspecialchars(strtoupper(trim($row["Name"]))) . "</SPAN>" .
 //. $Short_Name .
-" <br>("
+"<SPAN CLASS='albumYear'>("
 . $row["Composed"] . 
 // ") ("
 // . date_format(date_create($row["Released"]),"Y") .
-")</A></span></TD>"; 
+")</SPAN></A></span></TD>"; 
 
 if(($x-1) % 3 == 2) echo "</TR>";
 
@@ -125,6 +132,23 @@ if(($x-1) % 3 == 2) echo "</TR>";
 ?>
 </TABLE>
 </DIV>
+
+<SCRIPT>
+function fitAlbumNames() {
+  var nodes = document.querySelectorAll('.albumName');
+  for (var i = 0; i < nodes.length; i++) {
+    var el = nodes[i];
+    var size = 14;
+    el.style.fontSize = size + 'px';
+    while (el.scrollWidth > el.clientWidth && size > 8) {
+      size -= 0.5;
+      el.style.fontSize = size + 'px';
+    }
+  }
+}
+window.addEventListener('load', fitAlbumNames);
+window.addEventListener('resize', fitAlbumNames);
+</SCRIPT>
 
 </BODY>
 </HTML>
