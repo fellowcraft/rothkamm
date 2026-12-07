@@ -109,7 +109,11 @@ $MP3file = $MP3s.sprintf("%04d",$row["ID"]).sprintf("%02d",$i).'.mp3';
   
 if(file_exists($MP3file))
 {
-$MP3name = mp3_signed_url(sprintf("%04d",$row["ID"]).sprintf("%02d",$i).'.mp3');
+$MP3base = sprintf("%04d",$row["ID"]).sprintf("%02d",$i).'.mp3';
+if(strpos($_SERVER["HTTP_HOST"], "127.0.0.1") === 0)
+$MP3name = "http://127.0.0.1:8080/MP3320/".$MP3base;
+else
+$MP3name = mp3_signed_url($MP3base);
 }
 }
 
