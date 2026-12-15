@@ -37,6 +37,7 @@ DIV#Layer1 > TABLE TD { width: 33.33%; max-width: 280px; overflow: hidden; }
 .albumLink { display: block; width: 100%; max-width: 100%; margin: 0; padding: 0; line-height: 1.0; overflow: hidden; }
 .albumName { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; line-height: 1.05; margin: 0; padding: 6px 0 1px 0; }
 .albumYear { display: block; margin: 0; padding: 0 0 1px 0; line-height: 1.0; font-size: 10px; }
+@media (max-width: 640px) { .albumName { white-space: normal; } }
 </STYLE></HEAD>
 
 <BODY >
