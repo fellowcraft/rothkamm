@@ -66,7 +66,7 @@ $x += 1;
 if(($x-1) % 3 == 0) echo "<TR>";
 
 $URLArtist= URLencode($row["Artist"]);
-$URLAlbum = str_replace(' ', '-', trim($row["Name"]));
+$URLAlbum = rawurlencode($row["Name"]);
 //$URLAlbum = str_replace($URLAlbum,'%20','-');
 
 //$AlbumImage = "pictures/albumcover/small/".$URLArtist."-".$URLAlbum.".jpg"; 
@@ -79,23 +79,8 @@ $AlbumImage = "pictures/albumcover/small/".$Artist."-".$Name.".jpg";
 WIDTH="280"
 ALIGN='CENTER' 
 VALIGN='MIDDLE'
-><A HREF='/
-<?php 
-echo
-$URLAlbum.
-"'><IMG CLASS='pic' SRC='"
-.$AlbumImage.
-"' BORDER='0' TITLE='"
-. $row["Artist"] . 
-" "
-. $row["Name"] .
-" "
-. $row["NameExt"] . 
-//" "
-//. $row["Composed"] . 
-//" "
-//. $row["Released"] . 
-"'></A>"; 
+><A HREF='/album?<?php echo $URLAlbum; ?>'><IMG CLASS='pic' SRC='<?php echo $AlbumImage; ?>' BORDER='0' TITLE='<?php echo htmlspecialchars($row["Artist"]." ".$row["Name"]." ".($row["NameExt"] ?? "")); ?>'></A>
+<?php
 
 // -----------------------------------------------------------------------------
 /* 
@@ -113,11 +98,11 @@ if($key == 2) break;
 }
 // -----------------------------------------------------------------------------
 
-$URLAlbum = str_replace(' ', '-', trim($row["Name"]));
+$URLAlbum = rawurlencode($row["Name"]);
 
 echo 
 "<span CLASS='styleTiny'><A CLASS='albumLink' 
-HREF='/".$URLAlbum. "'>"
+HREF='/album?".$URLAlbum. "'>"
 . "<SPAN CLASS='albumName'>" . htmlspecialchars(strtoupper(trim($row["Name"]))) . "</SPAN>" .
 //. $Short_Name .
 "<SPAN CLASS='albumYear'>("
