@@ -35,9 +35,9 @@ $mysqli->close();
 DIV#Layer1 > TABLE { table-layout: fixed; width: 100%; max-width: 860px; }
 DIV#Layer1 > TABLE TD { width: 33.33%; max-width: 280px; overflow: hidden; }
 .albumLink { display: block; width: 100%; max-width: 100%; margin: 0; padding: 0; line-height: 1.0; overflow: hidden; }
-.albumName { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; line-height: 1.05; margin: 0; padding: 6px 0 1px 0; }
+.albumName { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 1.05; margin: 0; padding: 6px 0 1px 0; }
 .albumYear { display: block; margin: 0; padding: 0 0 1px 0; line-height: 1.0; font-size: 10px; }
-@media (max-width: 640px) { .albumName { white-space: normal; } }
+@media (max-width: 640px) { .albumName { white-space: normal; } .albumLink { min-height: 69px; } }
 </STYLE></HEAD>
 
 <BODY >
@@ -78,7 +78,7 @@ $AlbumImage = "pictures/albumcover/small/".$Artist."-".$Name.".jpg";
 <TD 
 WIDTH="280"
 ALIGN='CENTER' 
-VALIGN='MIDDLE'
+VALIGN='TOP'
 ><A HREF='/
 <?php 
 echo
@@ -139,7 +139,7 @@ function fitAlbumNames() {
   var nodes = document.querySelectorAll('.albumName');
   for (var i = 0; i < nodes.length; i++) {
     var el = nodes[i];
-    var size = 14;
+    var size = 12;
     el.style.fontSize = size + 'px';
     while (el.scrollWidth > el.clientWidth && size > 8) {
       size -= 0.5;
