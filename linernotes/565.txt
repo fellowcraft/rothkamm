@@ -8,8 +8,6 @@ I wanted the room without the songs. I wanted the clatter of iron, the tired bre
 
 It wrote the processing and ran it. It divided the steady music and voices from the short, hard hits, and turned the steady part down by as much as 24 dB.
 
-While checking its own work it found a bug, two seconds gone at every seam, and it began again. I was glad it did. I wanted every second back.
-
 Then came my turn. I listened to version after version, waiting for the machines to come through without the songs. The versions were long, and I kept listening.
 
 When they did, I knew it by ear.
